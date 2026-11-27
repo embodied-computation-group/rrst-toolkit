@@ -10,6 +10,16 @@ initials. They become that device's calibration record.
     saved settings and the checks below. The format is being designed in the
     repository's `TASKS.md`.
 
+!!! danger "Before anything moves"
+    - Fit or remove the tube **only while the wedge is parked open and nothing is running**.
+      A calibration (`c`) closes the wedge fully onto the max endstop, and scripts that
+      repeat it open and close the wedge between runs: a tube fitted mid-script is clamped.
+    - Whoever drives the device says **"don't touch the unit until …"** before every move,
+      and says when it is safe again ("PARKED OPEN, ALL RUNS DONE").
+    - **Grinding plus "Max endstop not found" = the motor is stalling.** Stop. Don't retry.
+      Check the tube is seated, then the run current (section 2a). Repeated stalls can
+      damage the mechanism.
+
 ## 1. Read-only status
 
 From MATLAB, with the toolkit on the path:
@@ -32,6 +42,20 @@ reported `Max Position`. Values should agree within a few steps.
 !!! todo "TODO(bench): repeatability tolerance"
     Set the acceptable spread of `MaxPosition` across repeated calibrations, from the
     first bench measurements.
+
+## 2a. Run current with the tube in
+
+The last phase of `c` re-approaches the max endstop slowly (1000 steps/s) against the
+compressed tube, and needs enough motor current. On 2026-11-27 unit 292A41D76D5B6BAB
+stalled there at 795 mA (grinding, "Max endstop not found") and passed 5 out of 5 at
+994 mA (a 1000 mA request, Martin's Precise-Piston default; spread 46 steps). Unit
+2E4441D76D5F2996 passes at 795 mA.
+
+- First check the driver link: `x` (read-only) must not say "TMC2209 UART link is down".
+- Then try 1000 mA for one calibration without saving (`i`, `1000`; no `v`). If that
+  passes repeatedly, save it on that unit (`v`) and record it in the device record. The
+  task does not set the current; it comes from the unit's saved settings.
+- A tube-in calibration takes about 25-30 s in total. Don't abort it early.
 
 ## 3. Measure the stimulus anchors
 

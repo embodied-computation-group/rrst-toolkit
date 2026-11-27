@@ -22,7 +22,12 @@ installation is needed**.
    it can't pick the wrong one.
 4. Reconnect. **Live Status** should show the new `Software Version`.
 
-The bundled build is **"Patient-Regulator" (Oct 7 2026 08:45:06)**. Its SHA-256 is
+The bundled build is now **"Precise-Piston" (Oct 28 2026 12:07:57)**, not Patient-Regulator. The study units
+2E4441D76D5F2996 and 292A41D76D5B6BAB run **Patient-Regulator (Oct 7 2026 08:45:06)**. 292A41D76D5B6BAB was
+flashed on 2026-11-27 from the previous bundled hex (`git show 37f84f4:control_panel/firmware/RRST_Teensy_4_version_TMC2209.hex`)
+with `teensy_loader_cli --mcu=TEENSY40 -s -w -v` after opening its serial port at 134 baud, which is how the
+Control Panel reboots the Teensy into its bootloader (`firmware_flasher.py`; `-s` alone does not work on
+Windows, and no button press is needed). Both builds' SHA-256 are
 recorded in `PROVENANCE.md`.
 
 !!! todo "TODO(Martin): building the executable"

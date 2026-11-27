@@ -28,6 +28,6 @@ catch err
     saveTranscript(root, dev, "repeat-" + label, st.deviceId);
     rethrow(err);
 end
-fprintf('%s: range %d steps (%.2f mm at 1600 steps/mm)\n', label, range(maxPos), range(maxPos) / 1600);
+fprintf('%s: range %d steps (%.2f mm at 1600 steps/mm)\n', label, max(maxPos) - min(maxPos), (max(maxPos) - min(maxPos)) / 1600);
 saveTranscript(root, dev, "repeat-" + label, st.deviceId);
 end
