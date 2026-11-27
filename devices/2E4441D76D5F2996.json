@@ -3,6 +3,40 @@
   "description": "First RRST 2.0 unit (Teensy 4.0 + TMC2209), bench-tested in Aarhus",
   "firmware": "Patient-Regulator (Oct  7 2026 08:45:06)",
   "anchors": {
+    "measured": "2026-11-27",
+    "provisional": true,
+    "provisionalReason": "Confirm the tube: valid only with the production tube that ships with this unit to Zurich (calibrationCondition 'tube in').",
+    "calibrationCondition": "tube in",
+    "maxPositionAtMeasurement": 41249,
+    "zeroOffset": 24480,
+    "fullOffset": 580,
+    "zeroStepAtMeasurement": 16769,
+    "fullStepAtMeasurement": 40669,
+    "zeroCriterion": "wedge first touches the tube as seated; a paper strip between wedge and tube just held. Found in 0.1 mm steps from both sides",
+    "fullCriterion": "barely possible to inhale (comfortable effort). Closed to 0.06 mm from max, then opened in 0.1 mm steps",
+    "method": "bench/anchors_interactive.py at 795 mA, one person at the device (Micah); log in bench/sessions/anchors__device_2E4441D76D5F2996__2026-11-27.log. Re-measured with the same procedure as 292A41D76D5B6BAB because the 2026-10-28 measurement was coarser and used an uncut tube"
+  },
+  "observations": {
+    "rangeMm": 14.9,
+    "firstNoticeableResistanceMmPastZero": 12,
+    "endOfTravel": "at 41196 (0.06 mm from max) air still passes with maximum effort; the tube never fully closes",
+    "tubeOutMaxPosition": [
+      39963,
+      40079,
+      40111,
+      40099
+    ],
+    "tubeInMaxPosition": [
+      41220,
+      41283,
+      41257,
+      41265,
+      41296
+    ],
+    "tubeEffectSteps": "about +1150 with the tube in; elastic, no lost steps (bench/slipTest.m)",
+    "moveTimes": "0.25 mm 0.40 s, 0.5 mm 0.56 s, 1 mm 0.80 s, 3 mm 2.07 s, full travel 4.09 s (command to 'Move complete.')"
+  },
+  "previousAnchors": {
     "measured": "2026-10-28",
     "provisional": true,
     "provisionalReason": "Measured with an uncut, longer-than-production tube. The zero does not depend on tube length; the full-scale point probably does. Re-measure full scale with the production tube.",
@@ -16,13 +50,6 @@
     "fullCriterion": "barely possible to inhale (comfortable effort)",
     "method": "bench/anchorSession.m, wedge closed in 0.25-1 mm steps, one person at the device; log in bench/sessions/anchors__device_2E4441D76D5F2996__2026-10-28.log"
   },
-  "observations": {
-    "rangeMm": 15.5,
-    "firstNoticeableResistanceMmPastZero": 12,
-    "endOfTravel": "at 41196 (0.06 mm from max) air still passes with maximum effort; the tube never fully closes",
-    "tubeOutMaxPosition": [39963, 40079, 40111, 40099],
-    "tubeInMaxPosition": [41220, 41283, 41257, 41265, 41296],
-    "tubeEffectSteps": "about +1150 with the tube in; elastic, no lost steps (bench/slipTest.m)",
-    "moveTimes": "0.25 mm 0.40 s, 0.5 mm 0.56 s, 1 mm 0.80 s, 3 mm 2.07 s, full travel 4.09 s (command to 'Move complete.')"
-  }
+  "runCurrentMa": 795,
+  "runCurrentNote": "Saved in EEPROM; passes tube-in calibration at 795 mA (5/5 on 2026-10-28). The task does not set the current: check 's' shows 795 mA before a session"
 }

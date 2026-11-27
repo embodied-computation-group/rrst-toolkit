@@ -1,0 +1,37 @@
+anchors: 2026-11-27 13:07:03 calibrating ...
+anchors: 2026-11-27 13:07:29 calibrated: MaxPosition 41249
+anchors: 2026-11-27 13:07:40 at 14049 (17.00 mm from max)
+anchors: 2026-11-27 13:07:44 at 15649 (16.00 mm from max)
+anchors: 2026-11-27 13:07:47 at 17249 (15.00 mm from max)
+anchors: 2026-11-27 13:07:53 at 17089 (15.10 mm from max)
+anchors: 2026-11-27 13:07:57 at 16929 (15.20 mm from max)
+anchors: 2026-11-27 13:08:00 at 16769 (15.30 mm from max)
+anchors: 2026-11-27 13:08:02 at 16609 (15.40 mm from max)
+anchors: 2026-11-27 13:08:06 at 16449 (15.50 mm from max)
+anchors: 2026-11-27 13:08:10 at 16289 (15.60 mm from max)
+anchors: 2026-11-27 13:08:24 at 16449 (15.50 mm from max)
+anchors: 2026-11-27 13:08:27 at 16609 (15.40 mm from max)
+anchors: 2026-11-27 13:08:29 at 16769 (15.30 mm from max)
+anchors: 2026-11-27 13:08:32 ZERO (contact) at 16769 -> zeroOffset 24480
+anchors: 2026-11-27 13:08:38 at 18369 (14.30 mm from max)
+anchors: 2026-11-27 13:08:41 at 19969 (13.30 mm from max)
+anchors: 2026-11-27 13:08:44 at 21569 (12.30 mm from max)
+anchors: 2026-11-27 13:08:47 at 23169 (11.30 mm from max)
+anchors: 2026-11-27 13:08:50 at 24769 (10.30 mm from max)
+anchors: 2026-11-27 13:08:53 at 26369 (9.30 mm from max)
+anchors: 2026-11-27 13:08:56 at 27969 (8.30 mm from max)
+anchors: 2026-11-27 13:08:59 at 29569 (7.30 mm from max)
+anchors: 2026-11-27 13:09:03 at 31169 (6.30 mm from max)
+anchors: 2026-11-27 13:09:06 at 32769 (5.30 mm from max)
+anchors: 2026-11-27 13:09:09 at 34369 (4.30 mm from max)
+anchors: 2026-11-27 13:09:12 at 35969 (3.30 mm from max)
+anchors: 2026-11-27 13:09:15 at 37569 (2.30 mm from max)
+anchors: 2026-11-27 13:09:18 at 39169 (1.30 mm from max)
+anchors: 2026-11-27 13:09:21 at 40769 (0.30 mm from max)
+anchors: 2026-11-27 13:09:29 at 41149 (0.06 mm from max)
+anchors: 2026-11-27 13:09:39 at 40989 (0.16 mm from max)
+anchors: 2026-11-27 13:09:43 at 40829 (0.26 mm from max)
+anchors: 2026-11-27 13:09:46 at 40669 (0.36 mm from max)
+anchors: 2026-11-27 13:09:55 FULL (barely possible) at 40669 -> fullOffset 580
+anchors: 2026-11-27 13:10:02 parked open at 1600
+anchors: 2026-11-27 13:10:02 RESULT maxPosition 41249, zeroStep 16769, fullStep 40669, zeroOffset 24480, fullOffset 580
