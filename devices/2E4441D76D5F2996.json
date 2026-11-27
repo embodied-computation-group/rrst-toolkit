@@ -4,8 +4,7 @@
   "firmware": "Patient-Regulator (Oct  7 2026 08:45:06)",
   "anchors": {
     "measured": "2026-11-27",
-    "provisional": true,
-    "provisionalReason": "Confirm the tube: valid only with the production tube that ships with this unit to Zurich (calibrationCondition 'tube in').",
+    "provisional": false,
     "calibrationCondition": "tube in",
     "maxPositionAtMeasurement": 41249,
     "zeroOffset": 24480,
@@ -14,7 +13,8 @@
     "fullStepAtMeasurement": 40669,
     "zeroCriterion": "wedge first touches the tube as seated; a paper strip between wedge and tube just held. Found in 0.1 mm steps from both sides",
     "fullCriterion": "barely possible to inhale (comfortable effort). Closed to 0.06 mm from max, then opened in 0.1 mm steps",
-    "method": "bench/anchors_interactive.py at 795 mA, one person at the device (Micah); log in bench/sessions/anchors__device_2E4441D76D5F2996__2026-11-27.log. Re-measured with the same procedure as 292A41D76D5B6BAB because the 2026-10-28 measurement was coarser and used an uncut tube"
+    "method": "bench/anchors_interactive.py at 795 mA, one person at the device (Micah); log in bench/sessions/anchors__device_2E4441D76D5F2996__2026-11-27.log. Re-measured with the same procedure as 292A41D76D5B6BAB because the 2026-10-28 measurement was coarser and used an uncut tube",
+    "tube": "the unit's own shipping tube; the two units' tubes are identical (Micah, 2026-11-27)"
   },
   "observations": {
     "rangeMm": 14.9,

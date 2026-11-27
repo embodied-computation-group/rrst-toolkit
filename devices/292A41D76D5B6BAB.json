@@ -7,8 +7,7 @@
   "runCurrentNote": "Saved in EEPROM 2026-11-27 (a 1000 mA request). At 795 mA the tube-in calibration stalls in the slow re-approach ('Max endstop not found', grinding). The task does not set the current: check 's' shows 994 mA before a session",
   "anchors": {
     "measured": "2026-11-27",
-    "provisional": true,
-    "provisionalReason": "Confirm the tube: the anchors are valid only with the tube that ships with this unit (calibrationCondition 'tube in'). Measured with the tube fitted on 2026-11-27.",
+    "provisional": false,
     "calibrationCondition": "tube in",
     "maxPositionAtMeasurement": 41263,
     "zeroOffset": 23680,
@@ -17,12 +16,25 @@
     "fullStepAtMeasurement": 39503,
     "zeroCriterion": "wedge first touches the tube as seated; a paper strip between wedge and tube just held. Approached from 15.0 mm in 0.1 mm closing steps",
     "fullCriterion": "barely possible to inhale (comfortable effort). Found by closing past it in 1 mm steps, then opening in 0.1 mm steps",
-    "method": "bench/anchors_interactive.py (pyserial; same commands as bench/anchorSession.m: c, e, a), one person at the device (Micah); log in bench/sessions/bench__device_292A41D76D5B6BAB__2026-11-27.log. Third anchor run of the day; the first marked full where inhaling was impossible (1.0 mm from max) and is superseded"
+    "method": "bench/anchors_interactive.py (pyserial; same commands as bench/anchorSession.m: c, e, a), one person at the device (Micah); log in bench/sessions/bench__device_292A41D76D5B6BAB__2026-11-27.log. Third anchor run of the day; the first marked full where inhaling was impossible (1.0 mm from max) and is superseded",
+    "tube": "the unit's own shipping tube; the two units' tubes are identical (Micah, 2026-11-27)"
   },
   "observations": {
     "rangeMm": 13.7,
-    "tubeOutMaxPosition": [40415, 40446],
-    "tubeInMaxPosition": [41271, 41273, 41250, 41296, 41254, 41252, 41339, 41263],
+    "tubeOutMaxPosition": [
+      40415,
+      40446
+    ],
+    "tubeInMaxPosition": [
+      41271,
+      41273,
+      41250,
+      41296,
+      41254,
+      41252,
+      41339,
+      41263
+    ],
     "tubeInSpreadSteps": 89,
     "tubeEffectSteps": "about +830 with the tube in (2E4441D76D5F2996: about +1150)",
     "stalls": "2026-11-27: three stalls at 795 mA, two of them with the tube fitted while the wedge was moving; mechanism checked afterwards with 7 clean tube-in calibrations at 994 mA",
