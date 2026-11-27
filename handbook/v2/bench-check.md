@@ -65,6 +65,18 @@ The task's obstruction scale is anchored to two **physical** positions on each d
   and tube is just held in place.
 - **100 %: full scale.** It is barely possible to inhale through the circuit.
 
+How to find them (as done for 292A41D76D5B6BAB on 2026-11-27, with
+`bench/anchors_interactive.py`, which steps the wedge from the keyboard and logs every move):
+
+- **Zero, the paper trick.** Hold a strip of paper between the wedge and the seated tube
+  and close in 1 mm steps until the wedge is about 2 mm away, then in 0.1 to 0.25 mm
+  steps. Zero is the first step at which the strip is just held. If you overshoot, open a
+  few steps and approach again from the open side.
+- **Full scale.** Breathe in through the mouthpiece and filter after each step. Close
+  past the point in 1 mm steps, then open again in 0.1 mm steps: full scale is the step
+  where inhaling becomes **barely possible with comfortable effort**, not impossible.
+  ("Impossible" put full scale 0.1 mm further on 292A and is not the criterion.)
+
 Step the wedge with `a` + position and find both positions. Record each as **steps back
 from `MaxPosition`**. The firmware's computed "first-contact position"
 (`MaxPosition` − 15 mm) is only an estimate. Keep full scale short of the max endstop, so

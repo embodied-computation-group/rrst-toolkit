@@ -1,0 +1,174 @@
+2026-11-27 12:47:06 [   0.6] s
+2026-11-27 12:47:06 [   0.6] --- SYSTEM STATUS ---
+2026-11-27 12:47:06 [   0.6] Software Version: Patient-Regulator (Oct  7 2026 08:45:06)
+2026-11-27 12:47:06 [   0.6] Device ID:        292A41D76D5B6BAB
+2026-11-27 12:47:06 [   0.6] Stepper Enabled:  NO
+2026-11-27 12:47:06 [   0.6] Current Position: 1600 steps
+2026-11-27 12:47:06 [   0.6] Max Range Limit:  41271 steps (stale - not calibrated)
+2026-11-27 12:47:06 [   0.6] Calibrated:       NO
+2026-11-27 12:47:06 [   0.6] Saved Max Pos:    41271 steps
+2026-11-27 12:47:06 [   0.6] Retract Distance: 24000 steps (15.000 mm)
+2026-11-27 12:47:06 [   0.6] First-Contact:    unavailable (not calibrated)
+2026-11-27 12:47:06 [   0.6] Current Speed:    16000 steps/s
+2026-11-27 12:47:06 [   0.6] Acceleration:     10000 steps/s²
+2026-11-27 12:47:06 [   0.6] Run Current:      994 mA
+2026-11-27 12:47:06 [   0.6] Hold Current:     50%
+2026-11-27 12:47:06 [   0.6] Microsteps:       16
+2026-11-27 12:47:06 [   0.6] Chopper Mode:     SpreadCycle
+2026-11-27 12:47:06 [   0.6] Fan Mode:         Auto
+2026-11-27 12:47:06 [   0.6] Fan State:        OFF
+2026-11-27 12:47:06 [   0.6] Min Endstop:      ok
+2026-11-27 12:47:06 [   0.6] Max Endstop:      ok
+2026-11-27 12:47:06 [   0.6] Soft Limit Guard: inactive - not calibrated, moves refused
+2026-11-27 12:47:06 [   0.6] Total Run Time:   0.1 hours
+2026-11-27 12:47:06 [   0.6] Session Run Time: 0.0 hours
+2026-11-27 12:47:06 [   0.6] Total Distance:   0.5 m
+2026-11-27 12:47:06 [   0.6] Total Min Hits:   16
+2026-11-27 12:47:06 [   0.6] Total Max Hits:   8
+2026-11-27 12:47:06 [   0.6] Peak Heat Sink Temp: never recorded
+2026-11-27 12:47:06 [   0.6] ---
+2026-11-27 12:47:06 [   0.6] === 4 tube-in calibrations, run current 994 mA ===
+2026-11-27 12:47:06 [   0.7] c
+2026-11-27 12:47:06 [   0.7] Starting calibration...
+2026-11-27 12:47:13 [   8.2] Min Endstop found. Position set to 0.
+2026-11-27 12:47:26 [  21.3] Max Endstop found. Max Position: 41273 (previous saved: 41271, diff: +2)
+2026-11-27 12:47:26 [  21.3] First-contact position (retract 15.000 mm): 17273
+2026-11-27 12:47:31 [  26.4] e
+2026-11-27 12:47:31 [  26.4] Stepper enabled in normal mode
+2026-11-27 12:47:32 [  26.5] a
+2026-11-27 12:47:32 [  26.5] Enter absolute target position (steps):
+2026-11-27 12:47:32 [  26.7] Moving to absolute position: 1600
+2026-11-27 12:47:36 [  30.7] Move complete.
+2026-11-27 12:47:39 [  33.7] run 1: MaxPosition 41273, parked at 1600
+2026-11-27 12:47:39 [  33.8] c
+2026-11-27 12:47:39 [  33.8] Starting calibration...
+2026-11-27 12:47:46 [  41.4] Min Endstop found. Position set to 0.
+2026-11-27 12:47:59 [  54.4] Max Endstop found. Max Position: 41250 (previous saved: 41273, diff: -23)
+2026-11-27 12:48:00 [  54.5] First-contact position (retract 15.000 mm): 17250
+2026-11-27 12:48:00 [  54.6] e
+2026-11-27 12:48:00 [  54.6] Stepper enabled in normal mode
+2026-11-27 12:48:00 [  54.8] a
+2026-11-27 12:48:00 [  54.8] Enter absolute target position (steps):
+2026-11-27 12:48:00 [  54.9] Moving to absolute position: 1600
+2026-11-27 12:48:04 [  58.9] Move complete.
+2026-11-27 12:48:07 [  61.9] run 2: MaxPosition 41250, parked at 1600
+2026-11-27 12:48:07 [  62.1] c
+2026-11-27 12:48:07 [  62.1] Starting calibration...
+2026-11-27 12:48:15 [  69.6] Min Endstop found. Position set to 0.
+2026-11-27 12:48:28 [  82.8] Max Endstop found. Max Position: 41296 (previous saved: 41250, diff: +46)
+2026-11-27 12:48:28 [  82.8] First-contact position (retract 15.000 mm): 17296
+2026-11-27 12:48:33 [  87.9] e
+2026-11-27 12:48:33 [  87.9] Stepper enabled in normal mode
+2026-11-27 12:48:33 [  88.0] a
+2026-11-27 12:48:33 [  88.0] Enter absolute target position (steps):
+2026-11-27 12:48:33 [  88.1] Moving to absolute position: 1600
+2026-11-27 12:48:37 [  92.1] Move complete.
+2026-11-27 12:48:40 [  95.2] run 3: MaxPosition 41296, parked at 1600
+2026-11-27 12:48:40 [  95.3] c
+2026-11-27 12:48:40 [  95.3] Starting calibration...
+2026-11-27 12:48:48 [ 102.8] Min Endstop found. Position set to 0.
+2026-11-27 12:49:01 [ 116.0] Max Endstop found. Max Position: 41254 (previous saved: 41296, diff: -42)
+2026-11-27 12:49:01 [ 116.0] First-contact position (retract 15.000 mm): 17254
+2026-11-27 12:49:06 [ 121.1] e
+2026-11-27 12:49:06 [ 121.1] Stepper enabled in normal mode
+2026-11-27 12:49:06 [ 121.2] a
+2026-11-27 12:49:06 [ 121.2] Enter absolute target position (steps):
+2026-11-27 12:49:06 [ 121.3] Moving to absolute position: 1600
+2026-11-27 12:49:10 [ 125.4] Move complete.
+2026-11-27 12:49:13 [ 128.4] run 4: MaxPosition 41254, parked at 1600
+2026-11-27 12:49:13 [ 128.4] RESULT tube-in MaxPositions [41273, 41250, 41296, 41254], spread 46 steps
+2026-11-27 12:49:13 [ 128.4] PARKED OPEN, ALL RUNS DONE
+anchors: 2026-11-27 12:53:51 calibrating ...
+anchors: 2026-11-27 12:54:17 calibrated: MaxPosition 41252
+anchors: 2026-11-27 12:55:33 at 14052 (17.00 mm from max)
+anchors: 2026-11-27 12:55:36 at 15652 (16.00 mm from max)
+anchors: 2026-11-27 12:55:40 at 17252 (15.00 mm from max)
+anchors: 2026-11-27 12:55:48 ZERO (contact) at 17252 -> zeroOffset 24000
+anchors: 2026-11-27 12:55:58 at 18852 (14.00 mm from max)
+anchors: 2026-11-27 12:56:01 at 20452 (13.00 mm from max)
+anchors: 2026-11-27 12:56:04 at 22052 (12.00 mm from max)
+anchors: 2026-11-27 12:56:08 at 23652 (11.00 mm from max)
+anchors: 2026-11-27 12:56:11 at 25252 (10.00 mm from max)
+anchors: 2026-11-27 12:56:14 at 26852 (9.00 mm from max)
+anchors: 2026-11-27 12:56:17 at 28452 (8.00 mm from max)
+anchors: 2026-11-27 12:56:20 at 30052 (7.00 mm from max)
+anchors: 2026-11-27 12:56:23 at 31652 (6.00 mm from max)
+anchors: 2026-11-27 12:56:26 at 33252 (5.00 mm from max)
+anchors: 2026-11-27 12:56:29 at 34852 (4.00 mm from max)
+anchors: 2026-11-27 12:56:32 at 36452 (3.00 mm from max)
+anchors: 2026-11-27 12:56:35 at 38052 (2.00 mm from max)
+anchors: 2026-11-27 12:56:38 at 39652 (1.00 mm from max)
+anchors: 2026-11-27 12:56:48 FULL (barely possible) at 39652 -> fullOffset 1600
+anchors: 2026-11-27 12:57:01 parked open at 1600
+anchors: 2026-11-27 12:57:01 RESULT maxPosition 41252, zeroStep 17252, fullStep 39652, zeroOffset 24000, fullOffset 1600
+anchors: 2026-11-27 12:58:24 calibrating ...
+anchors: 2026-11-27 12:58:49 calibrated: MaxPosition 41339
+anchors: 2026-11-27 12:59:01 at 14139 (17.00 mm from max)
+anchors: 2026-11-27 12:59:05 at 15739 (16.00 mm from max)
+anchors: 2026-11-27 12:59:08 at 17339 (15.00 mm from max)
+anchors: 2026-11-27 12:59:21 at 16939 (15.25 mm from max)
+anchors: 2026-11-27 12:59:27 at 17339 (15.00 mm from max)
+anchors: 2026-11-27 12:59:31 ZERO (contact) at 17339 -> zeroOffset 24000
+anchors: 2026-11-27 12:59:42 at 18939 (14.00 mm from max)
+anchors: 2026-11-27 12:59:45 at 20539 (13.00 mm from max)
+anchors: 2026-11-27 12:59:48 at 22139 (12.00 mm from max)
+anchors: 2026-11-27 12:59:51 at 23739 (11.00 mm from max)
+anchors: 2026-11-27 12:59:54 at 25339 (10.00 mm from max)
+anchors: 2026-11-27 12:59:57 at 26939 (9.00 mm from max)
+anchors: 2026-11-27 13:00:01 at 28539 (8.00 mm from max)
+anchors: 2026-11-27 13:00:04 at 30139 (7.00 mm from max)
+anchors: 2026-11-27 13:00:07 at 31739 (6.00 mm from max)
+anchors: 2026-11-27 13:00:10 at 33339 (5.00 mm from max)
+anchors: 2026-11-27 13:00:13 at 34939 (4.00 mm from max)
+anchors: 2026-11-27 13:00:27 at 33339 (5.00 mm from max)
+anchors: 2026-11-27 13:00:30 at 31739 (6.00 mm from max)
+anchors: 2026-11-27 13:00:33 at 30139 (7.00 mm from max)
+anchors: 2026-11-27 13:00:36 at 28539 (8.00 mm from max)
+anchors: 2026-11-27 13:00:39 at 26939 (9.00 mm from max)
+anchors: 2026-11-27 13:00:45 at 25339 (10.00 mm from max)
+anchors: 2026-11-27 13:00:48 at 23739 (11.00 mm from max)
+anchors: 2026-11-27 13:00:55 at 22139 (12.00 mm from max)
+anchors: 2026-11-27 13:00:58 at 23739 (11.00 mm from max)
+anchors: 2026-11-27 13:01:04 parked open at 1600
+anchors: 2026-11-27 13:01:04 RESULT maxPosition 41339, zeroStep 17339, fullStep None, zeroOffset 24000, fullOffset None
+anchors: 2026-11-27 13:01:10 calibrating ...
+anchors: 2026-11-27 13:01:31 calibrated: MaxPosition 41263
+anchors: 2026-11-27 13:01:41 at 14063 (17.00 mm from max)
+anchors: 2026-11-27 13:01:44 at 15663 (16.00 mm from max)
+anchors: 2026-11-27 13:01:47 at 17263 (15.00 mm from max)
+anchors: 2026-11-27 13:01:50 at 18863 (14.00 mm from max)
+anchors: 2026-11-27 13:01:58 at 18703 (14.10 mm from max)
+anchors: 2026-11-27 13:02:01 at 18863 (14.00 mm from max)
+anchors: 2026-11-27 13:02:04 at 18703 (14.10 mm from max)
+anchors: 2026-11-27 13:02:07 at 18543 (14.20 mm from max)
+anchors: 2026-11-27 13:02:10 at 18383 (14.30 mm from max)
+anchors: 2026-11-27 13:02:12 at 18223 (14.40 mm from max)
+anchors: 2026-11-27 13:02:15 at 18063 (14.50 mm from max)
+anchors: 2026-11-27 13:02:20 at 17903 (14.60 mm from max)
+anchors: 2026-11-27 13:02:23 at 17743 (14.70 mm from max)
+anchors: 2026-11-27 13:02:25 at 17583 (14.80 mm from max)
+anchors: 2026-11-27 13:02:28 at 17423 (14.90 mm from max)
+anchors: 2026-11-27 13:02:30 at 17263 (15.00 mm from max)
+anchors: 2026-11-27 13:02:34 at 17423 (14.90 mm from max)
+anchors: 2026-11-27 13:02:37 at 17583 (14.80 mm from max)
+anchors: 2026-11-27 13:02:40 ZERO (contact) at 17583 -> zeroOffset 23680
+anchors: 2026-11-27 13:02:53 at 19183 (13.80 mm from max)
+anchors: 2026-11-27 13:02:56 at 20783 (12.80 mm from max)
+anchors: 2026-11-27 13:02:59 at 22383 (11.80 mm from max)
+anchors: 2026-11-27 13:03:02 at 23983 (10.80 mm from max)
+anchors: 2026-11-27 13:03:05 at 25583 (9.80 mm from max)
+anchors: 2026-11-27 13:03:08 at 27183 (8.80 mm from max)
+anchors: 2026-11-27 13:03:11 at 28783 (7.80 mm from max)
+anchors: 2026-11-27 13:03:14 at 30383 (6.80 mm from max)
+anchors: 2026-11-27 13:03:17 at 31983 (5.80 mm from max)
+anchors: 2026-11-27 13:03:20 at 33583 (4.80 mm from max)
+anchors: 2026-11-27 13:03:24 at 35183 (3.80 mm from max)
+anchors: 2026-11-27 13:03:28 at 36783 (2.80 mm from max)
+anchors: 2026-11-27 13:03:31 at 38383 (1.80 mm from max)
+anchors: 2026-11-27 13:03:34 at 39983 (0.80 mm from max)
+anchors: 2026-11-27 13:03:41 at 39823 (0.90 mm from max)
+anchors: 2026-11-27 13:03:45 at 39663 (1.00 mm from max)
+anchors: 2026-11-27 13:03:48 at 39503 (1.10 mm from max)
+anchors: 2026-11-27 13:03:58 FULL (barely possible) at 39503 -> fullOffset 1760
+anchors: 2026-11-27 13:04:06 parked open at 1600
+anchors: 2026-11-27 13:04:06 RESULT maxPosition 41263, zeroStep 17583, fullStep 39503, zeroOffset 23680, fullOffset 1760
