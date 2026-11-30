@@ -59,6 +59,25 @@ end
 if ~all(ismember(cfg.tutorial.stimInAlt, [1 2]))
     bad('tutorial.stimInAlt must contain only 1 (first breath) or 2 (second breath).');
 end
+if ~isfield(cfg, 'tutorialMode') || ~any(string(cfg.tutorialMode) == ["full" "reminder"])
+    bad('tutorialMode must be "full" or "reminder".');
+end
+if ~isfield(cfg, 'tutorialOnly') || ~islogical(cfg.tutorialOnly) || ~isscalar(cfg.tutorialOnly)
+    bad('tutorialOnly must be true or false.');
+end
+if cfg.tutorialOnly && ~cfg.runTutorial
+    bad('tutorialOnly needs runTutorial = true.');
+end
+if cfg.tutorialOnly && string(cfg.tutorialMode) ~= "full"
+    bad('tutorialOnly runs the full tutorial (tutorialMode "full").');
+end
+if numel(cfg.tutorial.reminderStimInAlt) ~= numel(cfg.tutorial.reminderStimuli) || ...
+        ~all(ismember(cfg.tutorial.reminderStimInAlt, [1 2]))
+    bad('tutorial.reminderStimInAlt needs one breath (1 or 2) per tutorial.reminderStimuli level.');
+end
+if cfg.runTutorial && cfg.stim.unit == "percent" && any(cfg.tutorial.reminderStimuli > 100)
+    bad('tutorial.reminderStimuli must be <= 100 percent.');
+end
 if cfg.timing.itiMin > cfg.timing.itiMax
     bad('timing.itiMin must not exceed timing.itiMax.');
 end

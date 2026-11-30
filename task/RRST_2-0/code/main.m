@@ -136,11 +136,26 @@ try
     %% ============================ TUTORIAL ================================
 
     if vars.runTutorial
-        disp('Running through tutorial...');
         rrstMarker('tutorial_start');
-        respiroceptionTutorial(scr, keys, vars, stim, cfg);
+        if isfield(cfg, 'tutorialMode') && string(cfg.tutorialMode) == "reminder"
+            disp('Running the test-day reminder...');
+            respiroceptionReminder(scr, keys, vars, stim, cfg);
+        else
+            disp('Running through tutorial...');
+            respiroceptionTutorial(scr, keys, vars, stim, cfg);
+        end
         stim.rest();    % Esc ends the tutorial early, possibly with the wedge loaded
         rrstMarker('tutorial_end');
+        if isfield(cfg, 'tutorialOnly') && cfg.tutorialOnly
+            % Tutorial only (training day): park, save as Tutorial_..., marker session_end_tutorial.
+            stim.park();
+            stopMaskingNoise(noiseHandle);
+            vars.RunSuccessfull = 1;
+            vars.device = stim.summary();
+            vars.cfg = cfg;
+            endSession(vars, scr, keys, Results, stair, "tutorial");
+            return
+        end
     end
 
 

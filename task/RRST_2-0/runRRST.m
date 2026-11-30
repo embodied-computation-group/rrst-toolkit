@@ -75,9 +75,9 @@ if ~exist(vars.OutputFolder, 'dir')
     mkdir(vars.OutputFolder);
 end
 vars.DataFileName = sessionFileStem(vars.subNo, vars.session, cfg.device.mock);   % e.g. RRST_0001_s2
-if vars.subNo ~= 9999
+if vars.subNo ~= 9999 && ~(isfield(cfg, 'tutorialOnly') && cfg.tutorialOnly)
     checkSessionIsNew(vars.OutputFolder, vars.DataFileName);   % a completed session is never run again
-end
+end                                                            % (a tutorial-only run writes no task data)
 
 %% Device
 if cfg.device.mock
@@ -107,7 +107,7 @@ switch cfg.procedure
     case "quest", stim.validateLevels([cfg.quest.xMin cfg.quest.xMax]);
 end
 if cfg.runTutorial
-    stim.validateLevels([cfg.tutorial.easyStim cfg.tutorial.hardStim cfg.tutorial.exampleStimuli]);
+    stim.validateLevels([cfg.tutorial.easyStim cfg.tutorial.hardStim cfg.tutorial.exampleStimuli cfg.tutorial.reminderStimuli]);
 end
 fprintf('Scale: 0-%g %s (zero = wedge touching the tube, max = barely possible to inhale)\n', ...
     stim.ScaleMax, stim.Unit);

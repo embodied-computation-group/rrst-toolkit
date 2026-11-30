@@ -458,6 +458,11 @@ try
     
     
     %% Conclusions
+    % Tutorial only (training day): no break and no "now the main experiment" screen; main.m
+    % rests and parks the wedge and ends the run.
+    if isfield(cfg, 'tutorialOnly') && cfg.tutorialOnly
+        return
+    end
     % Move the device to a rest position & pause
     if vars.RRSTdevice == 1
         stim.rest();

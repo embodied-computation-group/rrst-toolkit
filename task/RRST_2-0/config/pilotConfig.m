@@ -65,6 +65,14 @@ cfg.tutorial.easyStim = 97;              % RRS_3-0 percent values
 cfg.tutorial.hardStim = 65;
 cfg.tutorial.exampleStimuli = [98 61 82];
 cfg.tutorial.stimInAlt = [1 2 2];
+% Tutorial modes (Session Runner). tutorialMode "full": the tutorial above; "reminder" (test days):
+% one "exactly as you practised" screen, the practice trials below in the normal format (confidence,
+% no feedback), then "Are you ready?" (R repeats, SPACE continues). tutorialOnly: the full tutorial,
+% then the run ends (saved with a Tutorial_ prefix, marker session_end_tutorial).
+cfg.tutorialMode = "full";
+cfg.tutorialOnly = false;
+cfg.tutorial.reminderStimuli = [98 82];   % Micah, 2026-11-30: the easy practice levels
+cfg.tutorial.reminderStimInAlt = [1 2];
 cfg.probeTaskSatisfaction = true;
 cfg.collectExperienceRatings = true;
 cfg.smallWindow = false;                 % true: 1/3-size window for debugging

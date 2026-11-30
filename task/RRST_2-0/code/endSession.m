@@ -2,24 +2,25 @@ function endSession(vars, scr, keys, Results, stair, status)
 %endSession(vars, scr, keys, Results, stair, status)
 %
 % Save the session and close the screen. RRST 2.0 version of helpers/experimentEnd.m:
-% status is "complete", "aborted" or "error"; the caller rethrows errors itself
+% status is "complete", "aborted", "error" or "tutorial" (a tutorial-only run); the caller rethrows errors itself
 % (experimentEnd rethrew psychlasterror, which could be a stale error).
 % Files: <DataFileName>.mat (stair, Results, vars incl. vars.device and vars.cfg,
 % scr, keys) and <DataFileName>.csv (one row per trial, trialTable.m); aborted and error runs get an
-% Aborted_ / Error_ prefix. An existing file is never overwritten: the name gets _2, _3.
+% Aborted_ / Error_ / Tutorial_ prefix (sessionEndPrefix); a tutorial-only run writes no CSV (it has
+% no trials). An existing file is never overwritten: the name gets _2, _3.
 
 rrstMarker("session_end_" + status);
 
+prefix = sessionEndPrefix(status);
 switch status
     case "complete"
         message = vars.InstructionEnd;
-        prefix = '';
     case "aborted"
         message = 'Experiment was aborted!';
-        prefix = 'Aborted_';
+    case "tutorial"
+        message = 'The practice is finished. Thank you!';
     otherwise
         message = '';
-        prefix = 'Error_';
 end
 
 if isfield(scr, 'win') && ~isempty(message)
@@ -37,11 +38,13 @@ vars.DataFileName = uniqueFileName(vars.OutputFolder, [prefix, vars.DataFileName
 matName = fullfile(vars.OutputFolder, [vars.DataFileName, '.mat']);
 save(matName, 'stair', 'Results', 'vars', 'scr', 'keys');
 fprintf('Run %s. Results saved as %s\n', status, matName);
-try
-    % per-trial columns only; the rest is in the .mat (struct2csv failed silently)
-    writetable(trialTable(Results), fullfile(vars.OutputFolder, [vars.DataFileName, '.csv']));
-catch csvErr
-    warning('rrst:csvNotWritten', 'CSV not written (%s). The .mat file is complete.', csvErr.message);
+if status ~= "tutorial"
+    try
+        % per-trial columns only; the rest is in the .mat (struct2csv failed silently)
+        writetable(trialTable(Results), fullfile(vars.OutputFolder, [vars.DataFileName, '.csv']));
+    catch csvErr
+        warning('rrst:csvNotWritten', 'CSV not written (%s). The .mat file is complete.', csvErr.message);
+    end
 end
 
 % Masking noise is closed by stopMaskingNoise. Without noise the audio driver was
