@@ -253,11 +253,13 @@ classdef TestTaskSupport < matlab.unittest.TestCase
             validateConfig(cfg);
             cfg.subject.language = 'd';
             validateConfig(cfg);
+            cfg.subject.session = 0;               % pre-test training day (Micah, 2026-11-30)
+            validateConfig(cfg);
         end
 
         function badSubjectValuesAreRejected(tc)
             cases = {{'id', 0}, {'id', 10000}, {'id', 7.5}, {'id', '0007'}, ...
-                     {'session', 0}, {'session', 1.5}, {'language', "x"}, {'language', "english"}};
+                     {'session', -1}, {'session', 1.5}, {'language', "x"}, {'language', "english"}};
             for k = 1:numel(cases)
                 cfg = pilotConfig();
                 cfg.subject.(cases{k}{1}) = cases{k}{2};
@@ -324,8 +326,13 @@ classdef TestTaskSupport < matlab.unittest.TestCase
             tc.verifyEqual(sessionFileStem(17, 3, true), 'MOCK_RRST_0017_s3');
         end
 
-        function sessionMustBeAPositiveWholeNumber(tc)
-            tc.verifyError(@() sessionFileStem(1, 0, false), 'rrst:badSession');
+        function sessionZeroIsTheTrainingDay(tc)
+            % Micah, 2026-11-30: session 0 = the pre-test training day (tutorial only).
+            tc.verifyEqual(sessionFileStem(1, 0, false), 'RRST_0001_s0');
+        end
+
+        function sessionMustBeAWholeNumberFromZero(tc)
+            tc.verifyError(@() sessionFileStem(1, -1, false), 'rrst:badSession');
             tc.verifyError(@() sessionFileStem(1, 1.5, false), 'rrst:badSession');
             tc.verifyError(@() sessionFileStem(1, [], false), 'rrst:badSession');
         end
