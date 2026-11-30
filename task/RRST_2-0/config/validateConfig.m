@@ -91,8 +91,8 @@ if isfield(cfg, 'subject')
         bad('subject.id must be a whole number from 1 to 9999, or empty to ask.');
     end
     if isfield(s, 'session') && ~isempty(s.session) && ...
-            ~(isnumeric(s.session) && isscalar(s.session) && s.session == round(s.session) && s.session >= 1)
-        bad('subject.session must be a whole number from 1, or empty to ask.');
+            ~(isnumeric(s.session) && isscalar(s.session) && s.session == round(s.session) && s.session >= 0)
+        bad('subject.session must be a whole number from 0 (0 = training day), or empty to ask.');
     end
     if isfield(s, 'language') && ~isempty(s.language) && strlength(string(s.language)) > 0 && ...
             ~any(lower(string(s.language)) == ["e" "d"])

@@ -55,7 +55,7 @@ else
 end
 vars.session = presetSubject(cfg, 'session');
 if isempty(vars.session)
-    vars.session = input('Session number (1, 2, 3, ...)?   ');
+    vars.session = input('Session number (0 = training day, 1, 2, 3, ...)?   ');
     if isempty(vars.session) && vars.subNo == 9999
         vars.session = 1;                                    % test
     end
