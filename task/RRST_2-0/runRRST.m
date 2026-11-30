@@ -42,15 +42,33 @@ end
 %% Participant
 vars.exptName   = 'RRST';
 vars.exptVers   = '2-0';
-vars.subNo      = input('What is the subject ID, e.g. 0001)?   ');
+% A value already in cfg.subject (e.g. passed by a session runner) is used and its
+% question is skipped; an empty or missing one is asked as before.
+vars.subNo = presetSubject(cfg, 'id');
 if isempty(vars.subNo)
-    vars.subNo = 9999;                                       % test
+    vars.subNo = input('What is the subject ID, e.g. 0001)?   ');
+    if isempty(vars.subNo)
+        vars.subNo = 9999;                                   % test
+    end
+else
+    fprintf('Subject ID: %04d (given)\n', vars.subNo);
 end
-vars.session    = input('Session number (1, 2, 3, ...)?   ');
-if isempty(vars.session) && vars.subNo == 9999
-    vars.session = 1;                                        % test
+vars.session = presetSubject(cfg, 'session');
+if isempty(vars.session)
+    vars.session = input('Session number (1, 2, 3, ...)?   ');
+    if isempty(vars.session) && vars.subNo == 9999
+        vars.session = 1;                                    % test
+    end
+else
+    fprintf('Session: %d (given)\n', vars.session);
 end
-vars.languageIn = input('Language?: (e for english, or d for danish)   ', 's');
+vars.languageIn = presetSubject(cfg, 'language');
+if isempty(vars.languageIn)
+    vars.languageIn = input('Language?: (e for english, or d for danish)   ', 's');
+else
+    vars.languageIn = char(vars.languageIn);
+    fprintf('Language: %s (given)\n', vars.languageIn);
+end
 
 vars.OutputFolder = cfg.output.dir;
 if ~exist(vars.OutputFolder, 'dir')
@@ -111,4 +129,13 @@ scr.ViewDist = 70;
 HideCursor;
 
 main(vars, scr, cfg, stim);
+end
+
+function v = presetSubject(cfg, name)
+%PRESETSUBJECT cfg.subject.(name), or [] when it is missing or empty (then runRRST asks).
+v = [];
+if isfield(cfg, 'subject') && isfield(cfg.subject, name) && ~isempty(cfg.subject.(name)) ...
+        && ~(isstring(cfg.subject.(name)) && strlength(cfg.subject.(name)) == 0)
+    v = cfg.subject.(name);
+end
 end

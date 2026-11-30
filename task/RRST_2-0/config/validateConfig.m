@@ -65,6 +65,21 @@ end
 if isfield(cfg.noise, 'file') && strlength(string(cfg.noise.file)) > 0 && ~isfile(cfg.noise.file)
     bad('noise.file not found: %s', cfg.noise.file);
 end
+if isfield(cfg, 'subject')
+    s = cfg.subject;
+    if isfield(s, 'id') && ~isempty(s.id) && ...
+            ~(isnumeric(s.id) && isscalar(s.id) && s.id == round(s.id) && s.id >= 1 && s.id <= 9999)
+        bad('subject.id must be a whole number from 1 to 9999, or empty to ask.');
+    end
+    if isfield(s, 'session') && ~isempty(s.session) && ...
+            ~(isnumeric(s.session) && isscalar(s.session) && s.session == round(s.session) && s.session >= 1)
+        bad('subject.session must be a whole number from 1, or empty to ask.');
+    end
+    if isfield(s, 'language') && ~isempty(s.language) && strlength(string(s.language)) > 0 && ...
+            ~any(lower(string(s.language)) == ["e" "d"])
+        bad('subject.language must be "e" or "d", or empty to ask (got "%s").', string(s.language));
+    end
+end
 if ~isfield(cfg, 'markers') || ~isfield(cfg.markers, 'lsl') || ~islogical(cfg.markers.lsl)
     bad('markers.lsl must be true or false.');
 end

@@ -9,6 +9,14 @@ function cfg = pilotConfig()
 
 cfg.label = "PILOT";
 
+% --- Participant ----------------------------------------------------------
+% Empty: runRRST asks in the Command Window. Set (e.g. by a session runner):
+% that question is skipped. id 1-9999 (file RRST_%04d_s%d), session 1, 2, ...,
+% language "e" (English) or "d" (Danish).
+cfg.subject.id = [];
+cfg.subject.session = [];
+cfg.subject.language = "";
+
 % --- Device --------------------------------------------------------------
 cfg.device.mock = false;                 % true: simulated device, no hardware needed
 cfg.device.port = "auto";                % "auto" only if exactly one serial port exists

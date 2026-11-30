@@ -160,6 +160,33 @@ classdef TestTaskSupport < matlab.unittest.TestCase
             tc.verifyError(@() validateConfig(cfg), 'rrst:badConfig');
         end
 
+        % --- participant values given in cfg.subject ------------------------
+        function pilotConfigAsksForEverything(tc)
+            cfg = pilotConfig();
+            tc.verifyEmpty(cfg.subject.id);
+            tc.verifyEmpty(cfg.subject.session);
+            tc.verifyEqual(strlength(cfg.subject.language), 0);
+        end
+
+        function givenSubjectValuesAreValid(tc)
+            cfg = pilotConfig();
+            cfg.subject.id = 7; cfg.subject.session = 1; cfg.subject.language = "e";
+            validateConfig(cfg);
+            cfg.subject.language = 'd';
+            validateConfig(cfg);
+        end
+
+        function badSubjectValuesAreRejected(tc)
+            cases = {{'id', 0}, {'id', 10000}, {'id', 7.5}, {'id', '0007'}, ...
+                     {'session', 0}, {'session', 1.5}, {'language', "x"}, {'language', "english"}};
+            for k = 1:numel(cases)
+                cfg = pilotConfig();
+                cfg.subject.(cases{k}{1}) = cases{k}{2};
+                tc.verifyError(@() validateConfig(cfg), 'rrst:badConfig', ...
+                    sprintf('subject.%s = %s', cases{k}{1}, mat2str(cases{k}{2})));
+            end
+        end
+
         function unportedProcedureIsRejected(tc)
             cfg = pilotConfig();
             cfg.procedure = "ndown";
