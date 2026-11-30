@@ -125,6 +125,85 @@ classdef TestTaskSupport < matlab.unittest.TestCase
             tc.verifyError(@() validateConfig(cfg), 'rrst:badConfig');
         end
 
+        % --- tutorial modes (Session Runner: full tutorial, test-day reminder, tutorial only) ---
+        function pilotConfigTutorialDefaults(tc)
+            cfg = pilotConfig();
+            tc.verifyEqual(string(cfg.tutorialMode), "full");
+            tc.verifyEqual(cfg.tutorialOnly, false);
+            tc.verifyEqual(cfg.tutorial.reminderStimuli, [98 82]);
+            tc.verifyEqual(cfg.tutorial.reminderStimInAlt, [1 2]);
+        end
+
+        function tutorialModesAreValid(tc)
+            cfg = pilotConfig();
+            cfg.runTutorial = true;
+            cfg.tutorialMode = "reminder";
+            validateConfig(cfg);
+            cfg.tutorialMode = 'full';
+            cfg.tutorialOnly = true;
+            validateConfig(cfg);
+        end
+
+        function badTutorialModeIsRejected(tc)
+            cfg = pilotConfig();
+            cfg.tutorialMode = "short";
+            tc.verifyError(@() validateConfig(cfg), 'rrst:badConfig');
+        end
+
+        function tutorialOnlyMustBeLogical(tc)
+            for v = {1, "yes", [true true]}
+                cfg = pilotConfig();
+                cfg.runTutorial = true;
+                cfg.tutorialOnly = v{1};
+                tc.verifyError(@() validateConfig(cfg), 'rrst:badConfig');
+            end
+        end
+
+        function tutorialOnlyNeedsTheTutorial(tc)
+            cfg = pilotConfig();
+            cfg.runTutorial = false;
+            cfg.tutorialOnly = true;
+            tc.verifyError(@() validateConfig(cfg), 'rrst:badConfig');
+        end
+
+        function tutorialOnlyIsTheFullTutorial(tc)
+            cfg = pilotConfig();
+            cfg.runTutorial = true;
+            cfg.tutorialOnly = true;
+            cfg.tutorialMode = "reminder";
+            tc.verifyError(@() validateConfig(cfg), 'rrst:badConfig');
+        end
+
+        function reminderNeedsABreathForEveryLevel(tc)
+            cfg = pilotConfig();
+            cfg.tutorial.reminderStimInAlt = 1;
+            tc.verifyError(@() validateConfig(cfg), 'rrst:badConfig');
+            cfg = pilotConfig();
+            cfg.tutorial.reminderStimInAlt = [1 3];
+            tc.verifyError(@() validateConfig(cfg), 'rrst:badConfig');
+        end
+
+        function reminderLevelsAbove100AreRejected(tc)
+            cfg = pilotConfig();
+            cfg.runTutorial = true;
+            cfg.tutorialMode = "reminder";
+            cfg.tutorial.reminderStimuli = [98 120];
+            tc.verifyError(@() validateConfig(cfg), 'rrst:badConfig');
+        end
+
+        function tutorialRunIsSavedWithItsOwnPrefix(tc)
+            tc.verifyEqual(sessionEndPrefix("complete"), '');
+            tc.verifyEqual(sessionEndPrefix("aborted"), 'Aborted_');
+            tc.verifyEqual(sessionEndPrefix("error"), 'Error_');
+            tc.verifyEqual(sessionEndPrefix("tutorial"), 'Tutorial_');
+        end
+
+        function tutorialFileNeverBlocksTheSession(tc)
+            d = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            touch(d, 'Tutorial_RRST_0001_s1_psi_2026-11-30_0900.mat');
+            checkSessionIsNew(d, 'RRST_0001_s1');               % no error
+        end
+
         function oddTrialCountIsRejected(tc)
             cfg = pilotConfig();
             cfg.psi.numTrials = 99;
